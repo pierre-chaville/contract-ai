@@ -1,0 +1,42 @@
+version: '3.8'
+
+# Development compose file with hot-reload enabled
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16-alpine
+    container_name: contract_ai_db_dev
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: contract_ai
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: contract_ai_redis_dev
+    ports:
+      - "6379:6379"
+
+  # MinIO (S3-compatible object storage)
+  minio:
+    image: minio/minio:latest
+    container_name: contract_ai_minio_dev
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data_dev:/data
+
+volumes:
+  postgres_data_dev:
+  minio_data_dev:
+

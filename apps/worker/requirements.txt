@@ -1,0 +1,9 @@
+# Core package (local)
+-e ../../packages/core
+
+# Celery and task queue
+celery[redis]>=5.3.0
+
+# Beat scheduler (for periodic tasks)
+celery[beat]>=5.3.0
+

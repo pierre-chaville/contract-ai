@@ -1,0 +1,14 @@
+{
+  "name": "contract-ai-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "frontend:dev": "cd apps/frontend && npm run dev",
+    "frontend:build": "cd apps/frontend && npm run build",
+    "frontend:preview": "cd apps/frontend && npm run preview",
+    "frontend:install": "cd apps/frontend && npm install"
+  },
+  "dependencies": {
+    "vite": "^7.2.2"
+  }
+}

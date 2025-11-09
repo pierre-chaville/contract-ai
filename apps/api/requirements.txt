@@ -1,0 +1,14 @@
+# Core package (local)
+-e ../../packages/core
+
+# FastAPI and server
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# File upload support
+python-multipart>=0.0.9
+
+# Validation and schemas (included in core, but explicit for API)
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+
